@@ -69,4 +69,9 @@ public class EmployeeController {
 
         return ResponseEntity.notFound().build();
     }
+    // Get Employee Count
+@GetMapping("/count")
+public long getEmployeeCount() {
+    return employeeService.findAll().size();
+}
 }
