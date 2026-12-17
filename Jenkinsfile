@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -21,6 +22,18 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Server') {
+                    sh '''
+                        mvn sonar:sonar \
+                        -Dsonar.projectKey=employee-management \
+                        -Dsonar.projectName="Employee Management"
+                    '''
+                }
+            }
+        }
+
         stage('Package') {
             steps {
                 sh 'mvn package -DskipTests'
@@ -30,7 +43,7 @@ pipeline {
 
     post {
         success {
-            echo 'Build and tests completed successfully!'
+            echo 'Build, tests and SonarQube analysis completed successfully!'
             archiveArtifacts artifacts: 'target/*.jar',
                              fingerprint: true
         }

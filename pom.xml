@@ -57,11 +57,11 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- H2 In-Memory Database for Testing -->
+        <!-- H2 Database for Docker Deployment and Testing -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <scope>runtime</scope>
         </dependency>
 
         <!-- Spring Boot Actuator Tests -->
